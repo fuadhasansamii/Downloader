@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download It</title>
+  <meta name="description" content="Download It: save videos, images and audio from a link.">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scan" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="head">
+      <p class="tag">v1.0 // paste a link, get a file</p>
+      <h1 id="title" aria-label="Download It">Download It<span class="cursor" aria-hidden="true">_</span></h1>
+    </header>
+
+    <section class="box reveal" style="--d:.15s">
+      <div class="tabs" role="tablist" aria-label="Media type">
+        <button class="tab active" role="tab" aria-selected="true" data-mode="video">[ Video ]</button>
+        <button class="tab" role="tab" aria-selected="false" data-mode="audio">[ Audio ]</button>
+        <button class="tab" role="tab" aria-selected="false" data-mode="image">[ Image ]</button>
+        <span class="tab-ink" aria-hidden="true"></span>
+      </div>
+
+      <form id="form" novalidate>
+        <label for="url" class="lbl">&gt; link</label>
+        <div class="field">
+          <input id="url" type="url" inputmode="url" placeholder="Paste a public video post URL" maxlength="2048" autocomplete="off" spellcheck="false" required>
+          <button type="button" id="paste" class="ghost">Paste</button>
+        </div>
+
+        <div id="quality-block">
+          <span class="lbl">&gt; quality</span>
+          <div id="chips" class="chips" role="radiogroup" aria-label="Quality"></div>
+        </div>
+
+        <label id="playlist-option" class="lbl" for="playlist">
+          <input id="playlist" type="checkbox"> Download YouTube playlist (local only)
+        </label>
+        <button type="submit" id="go" class="go"><span>Download It</span></button>
+        <div class="bar" id="bar" aria-hidden="true"><i></i></div>
+      </form>
+
+      <div id="out" class="out" aria-live="polite"></div>
+    </section>
+
+    <footer class="foot reveal" style="--d:.3s">
+      <p>Only save content you own or have permission to download.</p>
+      <p>MP4, MP3, and post photos.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

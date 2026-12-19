@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: download-it
+    runtime: docker
+    plan: free
+    rootDir: files
+    healthCheckPath: /healthz
